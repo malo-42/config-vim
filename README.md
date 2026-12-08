@@ -13,7 +13,7 @@ make
 
 `make` sauvegarde ta config actuelle, copie les fichiers dans `~/.vimrc` et `~/.vim/`, puis vérifie que Vim démarre sans erreur avec un fichier de chaque langage. Tout se passe dans ton dossier personnel : **aucun `sudo`, rien à installer**.
 
-**Rien à relancer ensuite** : Vim relit sa config à chaque lancement, donc le prochain `vim` utilise la nouvelle. Dans un Vim déjà ouvert : `:source ~/.vimrc`. Le terminal n'a pas besoin d'être relancé, puisque rien ici ne dépend d'une variable d'environnement.
+**Rien à relancer ensuite** : Vim relit sa config à chaque lancement, donc le prochain `vim` utilise la nouvelle. Dans un Vim déjà ouvert : `:source ~/.vimrc` (les fonctions déjà utilisées gardent leur ancienne version jusqu'au prochain lancement). Le terminal n'a pas besoin d'être relancé, puisque rien ici ne dépend d'une variable d'environnement.
 
 | Commande | Effet |
 | :--- | :--- |
@@ -65,8 +65,22 @@ source ~/.bashrc
 ## Organisation
 
 ```
-vimrc                         -> ~/.vimrc        tronc commun
-vim/autoload/maconf.vim       -> ~/.vim/…        fonctions partagées
+vimrc                         -> ~/.vimrc        point d'entrée : charge les fichiers de vim/conf/
+vim/conf/base.vim             -> ~/.vim/…        options générales, souris, undo, terminal
+vim/conf/langages.vim                            options lues par les syntaxes de Vim (Python, C, Go)
+vim/conf/couleurs.vim                            palette, puis colorscheme maconf
+vim/conf/commandes.vim                           :Lint :Format :Run…, autocmds communs
+vim/conf/barre.vim                               barre d'état
+vim/conf/mappings.vim                            mappings de base
+vim/conf/buffers.vim                             barre du haut, buffers et onglets
+vim/conf/fenetres.vim                            fenêtres, terminal, explorateur
+vim/conf/recherche.vim                           find, grep, quickfix
+vim/conf/edition.vim                             commenter, espaces de fin, copier-coller
+vim/conf/revue.vim                               revue de code avec git
+vim/conf/bascules.vim                            bascules Espace+u…, aide
+vim/colors/maconf.vim                            les couleurs : liens des groupes, interface
+vim/autoload/maconf.vim                          fonctions partagées (langages, terminal)
+vim/autoload/maconf/<thème>.vim                  fonctions de vim/conf/<thème>.vim
 vim/after/ftplugin/c.vim      -> ~/.vim/…        réglages et commandes du C
 vim/after/ftplugin/python.vim                    … du Python
 vim/after/ftplugin/go.vim                        … du Go
@@ -78,9 +92,9 @@ LICENSE, CHANGELOG.md, MD5SUMS.txt               licence MIT, historique, sommes
 ```
 
 Où ajouter un réglage :
-- **pour tous les fichiers** (couleurs, raccourcis généraux…) : `vimrc` ;
+- **pour tous les fichiers** : le fichier de `vim/conf/` du thème (raccourcis de buffers dans `buffers.vim`, grep dans `recherche.vim`…). `vim/conf/` ne contient que des réglages (`set`, `map`, `command`, `autocmd`) ; une fonction va dans `vim/autoload/maconf/<thème>.vim`, sous le nom `maconf#<thème>#<nom>()`, et Vim ne la lit qu'au premier appel ;
 - **pour un seul langage** : `vim/after/ftplugin/<langage>.vim`, en local au buffer (`setlocal`, `nnoremap <buffer>`, `command! -buffer`). Vim charge ce fichier à chaque ouverture d'un fichier de ce langage, et jamais pour les autres ;
-- **une couleur** : les groupes sont liés à la palette dans la section « Couleurs » du `vimrc` ; `vim/after/syntax/` ne contient que des règles de reconnaissance ;
+- **une couleur** : la palette est dans `vim/conf/couleurs.vim`, les groupes y sont liés dans `vim/colors/maconf.vim` ; `vim/after/syntax/` ne contient que des règles de reconnaissance ;
 - **sur une seule machine** : `~/.vimrc.local`, chargé à la fin s'il existe.
 
 ## Commandes uniformes
@@ -223,11 +237,12 @@ Dans `~/.vimrc.local` (chargé à la fin, jamais écrasé par `make`) :
 ```vim
 let g:go_fmt_cmd = 'gofmt'   " formateur Go forcé (goimports peut être lent)
 let g:go_fmt_on_save = 0     " pas de formatage Go à l'enregistrement
+let g:maconf_find_profondeur = 4   " Espace+f : niveaux de dossiers parcourus (6 par défaut)
 ```
 
 ## Dépannage
 
-- **Des dizaines d'erreurs au démarrage** : fins de ligne Windows dans les fichiers. Corrige avec `sed -i 's/\r$//' ~/.vimrc`, ou récupère le dépôt avec `git clone` plutôt qu'un copier-coller.
+- **Des dizaines d'erreurs au démarrage** : fins de ligne Windows dans les fichiers. Corrige avec `sed -i 's/\r$//' ~/.vimrc ~/.vim/*/*.vim ~/.vim/*/*/*.vim`, ou récupère le dépôt avec `git clone` plutôt qu'un copier-coller.
 - **Vérifier une copie** : compare le `md5sum` de tes fichiers avec ceux fournis avec l'archive.
 - **Une couleur suspecte** : place le curseur dessus et tape `Espace+?` pour voir son groupe de syntaxe.
 - **Enregistrer un fichier Go est lent** : c'est souvent goimports. `Espace+uf` coupe le formatage ; `let g:go_fmt_cmd = 'gofmt'` le garde avec gofmt, plus rapide.

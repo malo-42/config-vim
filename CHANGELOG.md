@@ -2,6 +2,13 @@
 
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## [Non publié]
+
+### Modifié
+- Le `vimrc` (1372 lignes) est découpé : il ne fait plus que charger, dans l'ordre, un fichier par thème de `vim/conf/` (réglages seulement : `set`, `map`, `command`, `autocmd`). Les fonctions passent dans `vim/autoload/maconf/<thème>.vim` (`maconf#<thème>#<nom>()`), lues au premier appel. Les raccourcis, les options et les couleurs sont les mêmes qu'avant.
+- Les couleurs deviennent un vrai colorscheme, `vim/colors/maconf.vim` ; la palette reste réglable dans `vim/conf/couleurs.vim` (`g:maconf_palette`). Conséquence : `:colorscheme autre` change vraiment les couleurs, au lieu d'être recouvert par celles de la config.
+- La profondeur et les dossiers ignorés de `Espace+f` sont réglables dans `~/.vimrc.local` : `g:maconf_find_profondeur`, `g:maconf_find_ignorer`.
+
 ## [1.1.0] - 2026-12-06
 
 ### Ajouté

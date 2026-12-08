@@ -1,7 +1,8 @@
 " ==============================================================
-"  autoload/maconf.vim : fonctions partagées par le vimrc et les
+"  autoload/maconf.vim : fonctions partagées par conf/*.vim et les
 "  fichiers par langage (after/ftplugin/*.vim). Vim ne charge ce
 "  fichier qu'au premier appel d'une fonction maconf#…
+"  Les fonctions propres à un thème de conf/ sont dans maconf/.
 " ==============================================================
 
 " --------------------------------------------------------------

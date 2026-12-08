@@ -1,7 +1,7 @@
 " ==============================================================
 "  after/syntax/python.vim : règles ajoutées au fichier de syntaxe de Vim.
 "  Elles sont de premier niveau : elles ne s'appliquent jamais dans un
-"  commentaire ni dans une chaîne. Les couleurs sont dans le vimrc.
+"  commentaire ni dans une chaîne. Les couleurs sont dans colors/maconf.vim.
 " ==============================================================
 silent! syntax clear pythonFunction
 silent! syntax clear pythonClass

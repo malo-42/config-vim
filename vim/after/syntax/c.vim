@@ -1,7 +1,7 @@
 " ==============================================================
 "  after/syntax/c.vim : règles ajoutées au fichier de syntaxe de Vim.
 "  Elles sont de premier niveau : elles ne s'appliquent jamais dans un
-"  commentaire ni dans une chaîne. Les couleurs sont dans le vimrc.
+"  commentaire ni dans une chaîne. Les couleurs sont dans colors/maconf.vim.
 " ==============================================================
 syntax match cVariable    +\<\h\w*\>\%(['"]\)\@!+
 syntax match cMacroConst  +\<_*\u[A-Z0-9_]\+\>\%(['"]\)\@!+
