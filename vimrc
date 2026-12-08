@@ -27,6 +27,7 @@ runtime conf/fenetres.vim     " fenêtres, terminal, explorateur
 runtime conf/recherche.vim    " find (fichiers), grep (texte), quickfix
 runtime conf/edition.vim      " commenter, espaces de fin, copier-coller
 runtime conf/revue.vim        " revue de code avec git
+runtime conf/signes.vim       " signes git dans la marge
 runtime conf/bascules.vim     " bascules Espace+u…, aide
 
 " Réglages locaux (propres à la machine, hors dépôt), chargés en dernier

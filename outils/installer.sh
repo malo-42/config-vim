@@ -178,7 +178,7 @@ dependances() {
     fi
   done <<'LISTE'
 vim|obligatoire
-git|branche dans la barre d'état, revue de code
+git|branche dans la barre d'état, revue de code, signes dans la marge
 make|installation, :Build et :Test en C
 cc|:Lint, :Build, :Run en C
 python3|:Run, :Build, :Test en Python
@@ -192,6 +192,7 @@ gofmt|formatage Go
 goimports|formatage Go avec les imports
 golangci-lint|:Lint en Go
 staticcheck|:Lint en Go (si pas de golangci-lint)
+gopls|gd, gr et :Rename en Go
 rg|find et grep plus rapides
 ctags|:Ctags
 xclip|copier-coller système (X11, si Vim n'a pas +clipboard)

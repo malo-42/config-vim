@@ -6,6 +6,7 @@ nnoremap <silent> <leader>un :setlocal relativenumber!<CR>
 nnoremap <silent> <leader>uw :setlocal wrap!<CR>
 nnoremap <silent> <leader>us :setlocal spell!<CR>
 nnoremap <silent> <leader>ul :setlocal list!<CR>
+nnoremap <silent> <leader>ug :call maconf#signes#basculer()<CR>
 
 " :SynGroup (Espace+?) : groupes de syntaxe sous le curseur
 command! SynGroup call maconf#aide#syntaxe()

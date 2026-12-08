@@ -6,7 +6,9 @@
 " ==============================================================
 
 hi clear Normal
-set bg&
+" palette sombre : les groupes qu'elle ne définit pas prennent aussi
+" leur version pour fond sombre (« set bg& » remettait « light »)
+set background=dark
 hi clear
 if exists('syntax_on')
   syntax reset
@@ -152,6 +154,9 @@ call s:Hi('StlMode',      s:c.bg,      s:c.violet, 'bold')
 call s:Hi('StlPos',       s:c.bg,      s:c.sky,    'bold')
 call s:Hi('StlWarn',      s:c.bg,      s:c.red,    'bold')
 call s:Hi('StlBranch',    s:c.green,   s:c.bg2,    'bold')
+call s:Hi('StlAjout',     s:c.green,   s:c.bg2)
+call s:Hi('StlModif',     s:c.yellow,  s:c.bg2)
+call s:Hi('StlSuppr',     s:c.red,     s:c.bg2)
 call s:Hi('TabLine',      s:c.fg2,     s:c.bg2)
 call s:Hi('TabLineSel',   s:c.bg,      s:c.sky,    'bold')
 call s:Hi('TabLineFill',  s:c.dim,     s:c.bg1)
@@ -197,6 +202,11 @@ call s:Hi('DiffAdd',      'NONE',    '#0f3d22')
 call s:Hi('DiffChange',   'NONE',    '#1b2a4a')
 call s:Hi('DiffDelete',   '#7a2a3a', '#3a1520')
 call s:Hi('DiffText',     'NONE',    '#2f5fb3', 'bold')
+
+" --- Signes dans la marge (git, couverture des tests) ---
+call s:Hi('SignAjout',    s:c.green)
+call s:Hi('SignModif',    s:c.yellow)
+call s:Hi('SignSuppr',    s:c.red)
 
 " --- Orthographe ---
 call s:Hi('SpellBad',     'NONE', 'NONE', 'undercurl')

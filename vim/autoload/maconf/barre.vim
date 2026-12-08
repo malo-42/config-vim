@@ -50,11 +50,26 @@ function! maconf#barre#branche() abort
   return empty(b) ? '' : ' ⎇ ' . b . ' '
 endfunction
 
+" Changements depuis le dernier commit : « +3 ~1 -2 » en vert, jaune,
+" rouge ; un chiffre à zéro n'est pas affiché (calculés par les signes)
+function! s:Resume() abort
+  let r = get(b:, 'maconf_git_resume', [])
+  let [a, m, s] = len(r) == 3 ? r : [0, 0, 0]
+  let morceaux = []
+  for [n, signe, groupe] in [[a, '+', 'StlAjout'], [m, '~', 'StlModif'], [s, '-', 'StlSuppr']]
+    if n
+      call add(morceaux, '%#' . groupe . '#' . signe . n)
+    endif
+  endfor
+  return empty(morceaux) ? '' : join(morceaux, ' ') . ' '
+endfunction
+
 function! maconf#barre#statut() abort
   if g:statusline_winid != win_getid()
     return ' %f %m%=%l:%c '
   endif
-  let left = '%#StlMode# %{maconf#barre#mode()} %#StlBranch#%{maconf#barre#branche()}%#StatusLine# %f %m%r%h%w'
+  let left = '%#StlMode# %{maconf#barre#mode()} %#StlBranch#%{maconf#barre#branche()}'
+        \ . s:Resume() . '%#StatusLine# %f %m%r%h%w'
   let right = '%=%{&filetype} │ %{&fileencoding !=# "" ? &fileencoding : &encoding}'
         \ . ' │ %{&fileformat} %#StlWarn#%{maconf#barre#alerte()}%#StlPos# %l:%c  %p%% '
   return left . right

@@ -195,7 +195,7 @@ let b:maconf_parametres = [function('s:Fonctions'), function('s:Exclure')]
 let b:undo_ftplugin = (empty(get(b:, 'undo_ftplugin', '')) ? '' : b:undo_ftplugin . ' | ')
       \ . 'setlocal expandtab< tabstop< shiftwidth< softtabstop< cindent<'
       \ . ' cinoptions< colorcolumn< commentstring<'
-      \ . ' | silent! nunmap <buffer> <leader>cn'
-      \ . ' | ' . join(map(['Lint', 'Format', 'Run', 'Build', 'Test', 'Norm'],
+      \ . ' | silent! nunmap <buffer> <leader>cn|'
+      \ . ' ' . join(map(['Lint', 'Format', 'Run', 'Build', 'Test', 'Norm'],
       \   '"silent! delcommand -buffer " . v:val'), ' | ')
       \ . ' | unlet! b:did_maconf_ftplugin b:maconf_parametres'

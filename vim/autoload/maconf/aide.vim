@@ -21,10 +21,12 @@ let s:aide = [
       \ 'Find       Espace+S split  V vertical  F onglet  r récents   Terminal : T vertical  at onglet',
       \ 'Grep       Espace+g motif / sélection   Espace+G mot   ]q [q   Espace+co / cc',
       \ 'Code       Espace+cm lint  cf format  cr run  cb build  ct test  cT tests du package',
-      \ 'Go         K doc  Espace+cs test sous le curseur  ca fichier ↔ _test.go  iferr  uf',
+      \ 'Python     K doc  Espace+cs test sous le curseur  (venv du projet utilisé)',
+      \ 'Go         K doc  Espace+cs test  ca ↔ _test.go  cv couverture  iferr  uf  :StructTags',
+      \ 'Go gopls   gd définition  gr utilisations  Espace+cR renommer',
       \ 'Édition    Espace+/ commenter   Espace+s remplacer   Espace+cw espaces   Ctrl+N saut avant',
       \ 'Souris     clic en haut : buffer / onglet  (milieu : fermer)   Ctrl+C copier  X couper  V coller',
-      \ 'Git        Espace+oc modifiés  ob vs branche  od diff  oq fin  yl chemin:ligne  ? syntaxe',
+      \ 'Git        Espace+oc modifiés  ob vs branche  od diff  oq fin  ]h [h  ug signes  yl chemin:ligne  ? syntaxe',
       \ ]
 
 " Ferme la bulle à la première vraie touche (ignore les codes du terminal)

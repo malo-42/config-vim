@@ -4,6 +4,17 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
 ## [Non publié]
 
+### Ajouté
+- Signes git dans la marge (ligne ajoutée, modifiée, supprimée depuis le dernier commit), mis à jour pendant la frappe ; `]h` / `[h` pour passer d'un changement à l'autre, `Espace+ug` pour les cacher.
+- Python : le venv du projet (`.venv/` ou `venv/`) est utilisé par `:Run`, `:Build`, `:Test`, `:Lint` (mypy voit ses paquets) et `K` ; `Espace+cs` lance le test sous le curseur ; `K` affiche `pydoc`.
+- Lint dans la marge : `●` rouge sur chaque ligne signalée par `:Lint`, `:Build` ou `:Norm`, message en bas quand le curseur s'arrête dessus ; le signe part quand la ligne change.
+- Barre d'état : résumé des changements depuis le dernier commit à côté de la branche (`+3 ~1 -2`).
+- Go : `Espace+cv` (`:Cover`), couverture des tests dans la marge ; avec gopls, `gd` (définition), `gr` (utilisations dans la quickfix), `Espace+cR` / `:Rename` (renommer partout) ; `:StructTags [clé]` ajoute les tags `json` (ou autre) aux champs d'une struct.
+
+### Corrigé
+- `background` restait à `light` alors que la config règle `dark` : le colorscheme le remettait à sa valeur par défaut (`set bg&`, repris du colorscheme `default`). Les groupes que la palette ne définit pas (`Ignore`, `Added`, barre d'outils) prenaient leur version pour fond clair, sur fond noir.
+- Les raccourcis propres au C et au Go (`K`, `Espace+cs`, `Espace+cn`…) n'étaient pas retirés quand le type de fichier change : l'espace avant `|` dans `nunmap <buffer> K | …` faisait partie de la touche.
+
 ### Modifié
 - Le `vimrc` (1372 lignes) est découpé : il ne fait plus que charger, dans l'ordre, un fichier par thème de `vim/conf/` (réglages seulement : `set`, `map`, `command`, `autocmd`). Les fonctions passent dans `vim/autoload/maconf/<thème>.vim` (`maconf#<thème>#<nom>()`), lues au premier appel. Les raccourcis, les options et les couleurs sont les mêmes qu'avant.
 - Les couleurs deviennent un vrai colorscheme, `vim/colors/maconf.vim` ; la palette reste réglable dans `vim/conf/couleurs.vim` (`g:maconf_palette`). Conséquence : `:colorscheme autre` change vraiment les couleurs, au lieu d'être recouvert par celles de la config.

@@ -38,10 +38,10 @@ Pour essayer sans toucher à ta config : `make PREFIX=/tmp/essai`, puis `HOME=/t
 | Outil | Sert à | Si absent | Installer sans droits d'administration |
 | :--- | :--- | :--- | :--- |
 | `vim` 8.2+ | tout | obligatoire | (déjà installé) |
-| `git` | branche dans la barre d'état, revue Git | pas de branche affichée | (déjà installé) |
+| `git` | branche dans la barre d'état, revue Git, signes dans la marge | pas de branche ni de signes | (déjà installé) |
 | `make` | installer cette config ; `:Build` / `:Test` en C | installer à la main : copier `vimrc` en `~/.vimrc` et le dossier `vim/` en `~/.vim/` | (déjà installé) |
 | `cc` | `:Lint`, `:Build`, `:Run` en C | étape ignorée | (déjà installé) |
-| `python3` | `:Run`, `:Build`, `:Test` en Python | commandes Python indisponibles | (déjà installé) |
+| `python3` | `:Run`, `:Build`, `:Test`, `K` en Python (celui du venv du projet s'il y en a un) | commandes Python indisponibles | (déjà installé) |
 | `norminette` | `:Lint` et `:Norm` en C | étape ignorée | `python3 -m pip install --user norminette` |
 | `flake8` | `:Lint` en Python | étape ignorée | `python3 -m pip install --user flake8` |
 | `mypy` | `:Lint` en Python | étape ignorée | `python3 -m pip install --user mypy` |
@@ -50,6 +50,7 @@ Pour essayer sans toucher à ta config : `make PREFIX=/tmp/essai`, puis `HOME=/t
 | `goimports` | formatage Go avec ajout des imports | `gofmt` à la place | `go install golang.org/x/tools/cmd/goimports@latest` |
 | `golangci-lint` | `:Lint` en Go | `staticcheck`, sinon ignoré | `go install github.com/golangci/golangci-lint/v2/cmd/golangci-lint@latest` |
 | `staticcheck` | `:Lint` en Go (si pas de golangci-lint) | ignoré | `go install honnef.co/go/tools/cmd/staticcheck@latest` |
+| `gopls` | `gd`, `gr`, `:Rename` en Go | `gd` de Vim (dans le fichier) ; `gr` et `:Rename` indisponibles | `go install golang.org/x/tools/gopls@latest` |
 | `c_formatter_42` | `:Format` en C | message « introuvable » | `python3 -m pip install --user c-formatter-42` |
 | `rg` (ripgrep) | find et grep plus rapides | `grep -rnI` à la place | binaire officiel (GitHub de ripgrep) copié dans `~/.local/bin` |
 | `ctags` | `:Ctags`, `Ctrl+]` | message « introuvable » | rarement nécessaire |
@@ -108,11 +109,15 @@ Où ajouter un réglage :
 | `:Test` | `Espace+ct` | `make test` | pytest (sinon unittest), tout le projet | `go test -race ./...` |
 | `:TestPkg` | `Espace+cT` | — | tests du fichier courant | tests du package courant |
 
-Les résultats vont dans la **quickfix**, avec le nom de l'outil devant chaque ligne (`[norminette]`, `[mypy]`…). Elle s'ouvre seule s'il y a quelque chose à voir ; `]q` / `[q` pour naviguer. Les tests s'affichent dans un terminal en bas. Les caches Python ne sont supprimés que sous la racine du projet (dossier qui contient `.git`), jamais dans un environnement virtuel.
+Les résultats vont dans la **quickfix**, avec le nom de l'outil devant chaque ligne (`[norminette]`, `[mypy]`…). Chaque ligne signalée a aussi un `●` rouge dans la marge (qui passe avant le signe git) ; son message s'affiche en bas quand le curseur s'arrête dessus, et le `●` part dès que le texte de la ligne change, ou au `:Lint` suivant. La quickfix s'ouvre seule s'il y a quelque chose à voir ; `]q` / `[q` pour naviguer. Les tests s'affichent dans un terminal en bas. Les caches Python ne sont supprimés que sous la racine du projet (dossier qui contient `.git`), jamais dans un environnement virtuel.
 
 En plus :
 - **C** : `:Norm` (`Espace+cn`) lance seulement norminette ;
-- **Go** : formatage automatique à chaque enregistrement (`Espace+uf` pour le couper) ; `K` affiche la documentation (`go doc`) du mot sous le curseur ; `Espace+cs` lance le test sous le curseur ; `Espace+ca` passe de `carte.go` à `carte_test.go` et inversement ; `iferr` puis Espace écrit `if err != nil { return err }`.
+- **Python** : si le projet a un environnement virtuel (`.venv/` ou `venv/`, cherché en remontant depuis le fichier), `:Run`, `:Build`, `:Test` et `K` utilisent son Python, flake8 et mypy le sien s'ils y sont, et mypy voit ses paquets ; `K` affiche la documentation (`pydoc`) du mot sous le curseur ; `Espace+cs` lance le test sous le curseur (pytest : `fichier::Classe::test_x`, unittest : seulement dans une classe) ;
+- **Go** : formatage automatique à chaque enregistrement (`Espace+uf` pour le couper) ; `K` affiche la documentation (`go doc`) du mot sous le curseur ; `Espace+cs` lance le test sous le curseur ; `Espace+ca` passe de `carte.go` à `carte_test.go` et inversement ; `iferr` puis Espace écrit `if err != nil { return err }` ;
+- **Go, avec gopls** : `gd` va à la définition (aussi dans un autre fichier ou package), `gr` met toutes les utilisations dans la quickfix, `Espace+cR` (ou `:Rename nom`) renomme partout. Les fichiers sont enregistrés avant, car gopls lit le disque ; le renommage est refusé si un autre fichier Go n'est pas enregistré ;
+- **Go, couverture** : `Espace+cv` (`:Cover`) lance `go test -coverprofile` sur le package et marque la marge : `▌` vert pour les lignes exécutées par les tests, `▌` rouge pour les autres. Encore `Espace+cv` pour effacer ;
+- **Go, tags de struct** : `:StructTags` ajoute `json:"nom"` aux champs exportés de la struct sous le curseur (`UserID` → `user_id`) ; `:StructTags yaml` pour une autre clé. Les champs déjà tagués, intégrés ou à plusieurs noms ne changent pas.
 
 ## Raccourcis
 
@@ -207,13 +212,16 @@ Le terminal s'ouvre dans le dossier du fichier, n'apparaît pas dans la barre de
 
 ### Revue Git et diagnostic
 
+Dans la marge, par rapport au dernier commit : `▎` vert ligne ajoutée, `▎` jaune ligne modifiée, `▁` rouge lignes supprimées juste en dessous (`▔` : au début du fichier). Mis à jour pendant la frappe ; rien hors d'un dépôt ni pour un fichier non suivi. La barre d'état en fait le résumé à côté de la branche : `⎇ main +3 ~1 -2` (lignes ajoutées en vert, modifiées en jaune, supprimées en rouge ; un chiffre à zéro n'est pas affiché).
+
 | Raccourci | Action |
 | :--- | :--- |
 | `Espace+oc` / `Espace+ob` | ouvrir les fichiers modifiés (vs `HEAD` / vs une branche) |
 | `Espace+oa` | ouvrir tous les fichiers du dépôt |
 | `Espace+od` / `Espace+oD` / `Espace+oq` | diff avec `HEAD` / avec une référence / fin du diff |
+| `]h` / `[h` | changement suivant / précédent depuis le dernier commit |
 | `Espace+yp` / `Espace+yl` | copier `chemin` / `chemin:ligne` |
-| `Espace+un` `uw` `us` `ul` | numéros relatifs, retour à la ligne, orthographe, caractères invisibles |
+| `Espace+un` `uw` `us` `ul` `ug` | numéros relatifs, retour à la ligne, orthographe, caractères invisibles, signes git |
 | `Espace+?` | groupe de syntaxe sous le curseur |
 
 ## Palette
